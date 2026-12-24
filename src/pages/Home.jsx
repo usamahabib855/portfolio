@@ -136,7 +136,7 @@ export default function Home() {
               <Link to="/projects" className="btn btn-ghost">view projects</Link>
             </div>
             <ul className="hero-meta">
-              <li><strong>9+</strong><span>months experience</span></li>
+              <li><strong>1 Year+</strong><span>experience</span></li>
               <li><strong>SEO + MERN</strong><span>marketing meets code</span></li>
               <li><strong>Lahore</strong><span>remote &amp; on-site</span></li>
             </ul>

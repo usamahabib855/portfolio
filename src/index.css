@@ -222,3 +222,33 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; color: #0F172A; }
   #education .edu-step:nth-child(even) { margin-left: 0; }
   #hero .hero-meta li { padding-right: 18px; margin-right: 18px; }
 }
+
+/* ===== 15 MOBILE FIX (index.css ke bilkul END mein paste karein) ===== */
+
+/* Tablet + mobile: pehle heading/text, phir photo (photo upar nahi) */
+@media (max-width: 960px) {
+  #hero .hero-photo { order: 0; margin: 10px auto 0; max-width: 300px; }
+}
+
+/* Mobile */
+@media (max-width: 720px) {
+  /* Navbar: hamburger nahi, saare links seedhe nazar aayein */
+  #navbar { top: 10px; padding: 0 10px; }
+  #navbar .navbar-inner { height: auto; flex-direction: column; align-items: stretch; gap: 4px; padding: 10px 10px 8px; border-radius: 22px; }
+  #navbar .logo { text-align: center; font-size: .95rem; }
+  #navbar .nav-toggle { display: none; }
+  #navbar .nav-links { position: static; transform: none; flex-direction: row; justify-content: space-between; gap: 0; padding: 0; border: none; border-radius: 0; background: transparent; box-shadow: none; font-size: clamp(.6rem, 2.9vw, .75rem); overflow-x: auto; scrollbar-width: none; }
+  #navbar .nav-links::-webkit-scrollbar { display: none; }
+  #navbar .nav-links a { padding: 7px 6px; white-space: nowrap; }
+
+  /* Hero: navbar ke neeche jagah, heading pehle, photo choti */
+  #hero { min-height: auto; padding: 140px 0 60px; }
+  #hero .hero-wrap { gap: 36px; }
+  #hero h1 { font-size: clamp(2.8rem, 15vw, 4rem); }
+  #hero .hero-photo { max-width: 250px; padding: 0 12px 12px 0; }
+  #hero .hero-photo::before { top: 12px; left: 12px; }
+  #hero .photo-card img { aspect-ratio: 1 / 1; }
+  #hero .photo-info { left: 8px; right: 8px; bottom: 8px; padding: 9px 12px; }
+  #hero .photo-info strong { font-size: .9rem; }
+  #hero .photo-info > div span { display: none; }
+}

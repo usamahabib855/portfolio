@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import useTilt from "../hooks/useTilt";
 import useScrollReveal from "../hooks/useScrollReveal";
-import profilePhoto from "../images/profile img.jpeg";
+import profilePhoto from "../images/profile1.jpeg";
 
 const marqueeTools = ["SEO", "Semrush", "Ahrefs", "Moz", "Google Analytics", "Search Console", "React.js", "Node.js", "Express.js", "MongoDB", "Meta Ads"];
 

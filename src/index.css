@@ -252,3 +252,27 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; color: #0F172A; }
   #hero .photo-info strong { font-size: .9rem; }
   #hero .photo-info > div span { display: none; }
 }
+
+
+
+
+/* ===== 16 MOBILE: name box photo ke neeche (index.css ke bilkul END mein paste karein) ===== */
+@media (max-width: 720px) {
+  #hero .hero-photo { max-width: 270px; }
+  #hero .photo-card { background: #fff; border: 1px solid #E5E2DA; }
+
+  /* Name wala box ab photo ke upar nahi, neeche alag strip mein */
+  #hero .photo-info {
+    position: static;
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: 0;
+    flex-wrap: nowrap;
+    background: linear-gradient(135deg, #FFFFFF 40%, #ECFDF5);
+    border-top: 3px solid #047857;
+    backdrop-filter: none;
+  }
+  #hero .photo-info strong { font-size: 1.05rem; white-space: nowrap; }
+  #hero .photo-info > div span { display: block; font-size: .74rem; color: #64748B; }
+  #hero .photo-info .photo-status { white-space: nowrap; font-size: .68rem; padding: 6px 11px; }
+}

@@ -4,6 +4,7 @@
    INDEX: 01 Base | 02 Common | 03 #navbar | 04 #hero | 05 #skills-marquee
           06 #focus | 07 #home-cta | 08 #education | 09 #experience
           10 #projects | 11 #contact | 12 #footer | 13 Animations | 14 Responsive
+          15 Mobile fix | 16 Mobile photo name strip
    ===================================================================== */
 
 /* ===== 01 BASE ===== */
@@ -109,7 +110,10 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; color: #0F172A; }
 #education .edu-langs { display: flex; flex-wrap: wrap; gap: 8px; }
 #education .edu-langs span { font-family: "JetBrains Mono", monospace; font-size: .76rem; padding: 6px 15px; border-radius: 100px; color: #1E3A8A; background: #DBEAFE; }
 #education .edu-steps { display: flex; flex-direction: column; gap: 20px; }
-#education .edu-step { position: relative; padding: 32px 34px; border-radius: 18px; background: #fff; border: 1px solid #DDE5EF; border-left: 4px solid #1D4ED8; box-shadow: 0 8px 24px rgba(15,23,42,.05); }
+/* step card: soft blue corner glow + small accent tab on top edge (no left border) */
+#education .edu-step { --c: #1D4ED8; position: relative; padding: 34px 34px 30px; border-radius: 20px; background: radial-gradient(circle at 100% 0, rgba(29,78,216,.08), transparent 48%), #fff; border: 1px solid #DDE5EF; box-shadow: 0 8px 24px rgba(15,23,42,.05); transition: opacity .7s ease, transform .35s ease, box-shadow .35s ease; }
+#education .edu-step::before { content: ""; position: absolute; top: -1px; left: 34px; width: 46px; height: 5px; border-radius: 0 0 6px 6px; background: var(--c); }
+#education .edu-step:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(29,78,216,.14); }
 #education .edu-step:nth-child(even) { margin-left: 44px; }
 #education .edu-year { display: block; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 2.1rem; letter-spacing: -.03em; margin-bottom: 4px; color: #1D4ED8; }
 #education .edu-step h3 { font-size: 1.25rem; margin-bottom: 8px; }
@@ -133,10 +137,12 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; color: #0F172A; }
 #experience .exp-tab:hover { background: #fff; transform: translateX(5px); }
 #experience .exp-tab.active { background: #0F172A; border-color: #0F172A; color: #fff; }
 #experience .exp-tab.active span { color: #FCD34D; }
-#experience .exp-row { display: grid; grid-template-columns: 120px 1fr; gap: 28px; padding: 30px 32px; margin-bottom: 16px; border-radius: 16px; background: #fff; border: 1px solid #E8E1D0; border-left: 4px solid #B7791F; box-shadow: 0 8px 22px rgba(120,90,30,.06); }
-#experience .exp-row.current { border-left-color: #047857; }
-#experience .exp-when { font-family: "JetBrains Mono", monospace; font-size: .8rem; padding-top: 6px; color: #B7791F; font-weight: 500; }
-#experience .exp-row.current .exp-when { color: #047857; }
+/* role card: warm corner glow + small accent tab on top edge (no left border) */
+#experience .exp-row { --c: #B7791F; position: relative; display: grid; grid-template-columns: 120px 1fr; gap: 28px; padding: 34px 34px 30px; margin-bottom: 16px; border-radius: 20px; background: radial-gradient(circle at 100% 0, rgba(183,121,31,.09), transparent 46%), #fff; border: 1px solid #E8E1D0; box-shadow: 0 8px 22px rgba(120,90,30,.06); transition: transform .3s ease, box-shadow .3s ease; }
+#experience .exp-row::before { content: ""; position: absolute; top: -1px; left: 34px; width: 46px; height: 5px; border-radius: 0 0 6px 6px; background: var(--c); }
+#experience .exp-row.current { --c: #047857; background: radial-gradient(circle at 100% 0, rgba(4,120,87,.09), transparent 46%), #fff; }
+#experience .exp-row:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(120,90,30,.12); }
+#experience .exp-when { font-family: "JetBrains Mono", monospace; font-size: .8rem; padding-top: 6px; color: var(--c); font-weight: 500; }
 #experience .exp-what h3 { font-size: 1.35rem; margin-bottom: 10px; letter-spacing: -.02em; }
 #experience .exp-what p { max-width: 640px; color: #57534E; }
 #experience .exp-tags { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; }
@@ -223,7 +229,7 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; color: #0F172A; }
   #hero .hero-meta li { padding-right: 18px; margin-right: 18px; }
 }
 
-/* ===== 15 MOBILE FIX (index.css ke bilkul END mein paste karein) ===== */
+/* ===== 15 MOBILE FIX ===== */
 
 /* Tablet + mobile: pehle heading/text, phir photo (photo upar nahi) */
 @media (max-width: 960px) {
@@ -253,10 +259,7 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; color: #0F172A; }
   #hero .photo-info > div span { display: none; }
 }
 
-
-
-
-/* ===== 16 MOBILE: name box photo ke neeche (index.css ke bilkul END mein paste karein) ===== */
+/* ===== 16 MOBILE: name box photo ke neeche ===== */
 @media (max-width: 720px) {
   #hero .hero-photo { max-width: 270px; }
   #hero .photo-card { background: #fff; border: 1px solid #E5E2DA; }
@@ -276,3 +279,11 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; color: #0F172A; }
   #hero .photo-info > div span { display: block; font-size: .74rem; color: #64748B; }
   #hero .photo-info .photo-status { white-space: nowrap; font-size: .68rem; padding: 6px 11px; }
 }
+
+
+/* ===== 17 CONTACT FORM STATUS ===== */
+#contact .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+#contact .btn-primary:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+#contact .form-status { margin-top: 18px; padding: 14px 18px; border-radius: 12px; font-size: .95rem; }
+#contact .form-status.success { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+#contact .form-status.error { background: #FFF1F2; color: #9F1239; border: 1px solid #FECDD3; }

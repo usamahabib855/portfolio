@@ -32,7 +32,7 @@ export default function Education() {
                 <span className="edu-year">{e.year}</span>
                 <h3>{e.role}</h3>
                 <p>{e.description}</p>
-                {e.current && <span className="edu-badge">in progress</span>}
+                {/* {e.current && <span className="edu-badge">in progress</span>} */}
               </article>
             ))}
           </div>
